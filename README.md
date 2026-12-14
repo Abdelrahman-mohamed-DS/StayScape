@@ -134,6 +134,6 @@ Favorites and the demo login from Phase 1 remain in the browser (`localStorage`)
 |---|---|---|
 | Landing | ![](docs/screenshots/landing-light.png) | ![](docs/screenshots/landing-dark.png) |
 | Listing | ![](docs/screenshots/listing-light.png) | ![](docs/screenshots/listing-dark.png) |
-| Details + review form | ![](docs/screenshots/details-light.png) | — |
+| Details + review form | ![](docs/screenshots/details-light.png) | ![](docs/screenshots/details-dark.png) |
 | My trips | ![](docs/screenshots/trips-light.png) | ![](docs/screenshots/trips-dark.png) |
 | Manage | ![](docs/screenshots/manage-light.png) | ![](docs/screenshots/manage-dark.png) |
