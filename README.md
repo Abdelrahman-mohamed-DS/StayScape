@@ -7,14 +7,14 @@ StayScape is a hotel / villa booking website. **Phase 1** was the front-end desi
 
 | Full name | Student ID | Main contribution |
 |-----------|-----------|-------------------|
-| عبدالرحمن محمد ابراهيم (Team Leader) | 2401241678 | MongoDB + Mongoose models |
+| عبدالرحمن محمد ابراهيم (Team Leader) | 2401241678 | Manage page (add / edit / delete) |
 | محمد اشرف سعد | 2401244065 | Express API routes + error handling |
 | عمر خالد محمد | 2401244613 | seed.js + database integration |
 | عمر غريب ابراهيم | 2401243067 | Frontend fetch layer (services) |
 | عمر محمد ابراهيم | 2401245460 | Landing + Listing pages |
 | عبدالله ابوالدهب خلاف | 2401245052 | Details page + Reviews form |
 | Abdullah Ashraf said Elsayed | 2401241906 | Booking + My trips pages |
-| Ammar Yasser Zaki Mohamed Mahmoud | 2401249162 | Manage page (add / edit / delete) |
+| Ammar Yasser Zaki Mohamed Mahmoud | 2401249162 | MongoDB + Mongoose models |
 | Mohamed Asaad Mohamed | 2401242242 | Testing + documentation |
 
 ## Tech stack
