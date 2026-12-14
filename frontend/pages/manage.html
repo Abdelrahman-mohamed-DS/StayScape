@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Manage stays — StayScape</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="manage" data-root="../">
+    <div id="hdr"></div>
+    <main class="wrap">
+      <div class="ph">
+        <h1>Manage stays</h1>
+        <p class="mu" id="ct">Add, edit or delete the stays shown on the website.</p>
+      </div>
+      <div class="bl">
+        <div id="ml"></div>
+        <form class="pn mf" id="mf" novalidate>
+          <h3 id="mt">Add a new stay</h3>
+          <div class="fg">
+            <label for="f-name">Name</label
+            ><input id="f-name" maxlength="80" placeholder="Azure Cliff Resort" />
+          </div>
+          <div class="f2">
+            <div class="fg">
+              <label for="f-city">City</label><input id="f-city" />
+            </div>
+            <div class="fg">
+              <label for="f-country">Country</label><input id="f-country" />
+            </div>
+          </div>
+          <div class="f2">
+            <div class="fg">
+              <label for="f-tag">Category</label
+              ><input id="f-tag" list="tags" placeholder="Beachfront, City…" />
+              <datalist id="tags"></datalist>
+            </div>
+            <div class="fg">
+              <label for="f-price">Price per night ($)</label
+              ><input id="f-price" type="number" min="1" step="1" />
+            </div>
+          </div>
+          <div class="fg">
+            <label for="f-rating">Rating (0 – 5)</label
+            ><input id="f-rating" type="number" min="0" max="5" step="0.1" />
+          </div>
+          <div class="fg">
+            <label for="f-image">Main image URL</label
+            ><input id="f-image" placeholder="https://…" />
+          </div>
+          <div class="fg">
+            <label for="f-gallery">Gallery image URLs (one per line)</label
+            ><textarea id="f-gallery" rows="3"></textarea>
+          </div>
+          <div class="fg">
+            <label for="f-amen">Amenities (comma separated)</label
+            ><input id="f-amen" placeholder="Free Wi-Fi, Infinity pool" />
+          </div>
+          <div class="fg">
+            <label for="f-desc">Description</label
+            ><textarea id="f-desc" rows="4"></textarea>
+          </div>
+          <div class="err" id="fe" role="alert"></div>
+          <button class="btn full" id="fs">Add stay</button>
+          <button
+            type="button"
+            class="btn ol full"
+            id="fc"
+            style="margin-top: 10px; display: none"
+          >
+            Cancel editing
+          </button>
+        </form>
+      </div>
+    </main>
+    <div id="ftr"></div>
+    <script src="../js/utils/format.js"></script>
+    <script src="../js/utils/validators.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/services/http.js"></script>
+    <script src="../js/services/store.js"></script>
+    <script src="../js/services/hotelService.js"></script>
+    <script src="../js/services/authService.js"></script>
+    <script src="../js/services/bookingService.js"></script>
+    <script src="../js/services/favoriteService.js"></script>
+    <script src="../js/components/layout.js"></script>
+    <script src="../js/pages/manage.js"></script>
+  </body>
+</html>

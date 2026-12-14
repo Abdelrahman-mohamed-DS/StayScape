@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Create account — StayScape</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="auth" data-root="../" data-mode="register">
+    <div id="hdr"></div>
+    <main class="wrap auth">
+      <div
+        class="auth-side"
+        style="
+          --hi: url(https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=70);
+        "
+      >
+        <span class="eb">StayScape</span>
+        <h2>Start your next journey.</h2>
+        <p>
+          Save favorites, book in minutes and manage every trip from one place.
+        </p>
+      </div>
+      <form class="pn auth-form" id="af" novalidate>
+        <h1>Create account</h1>
+        <div class="fg">
+          <label for="nm">Full name</label><input id="nm" autocomplete="name" />
+        </div>
+        <div class="fg">
+          <label for="em">Email</label
+          ><input
+            id="em"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+          />
+        </div>
+        <div class="fg">
+          <label for="pw">Password</label
+          ><input
+            id="pw"
+            type="password"
+            autocomplete="new-password"
+            placeholder="8+ characters, letters and numbers"
+          />
+        </div>
+        <div class="fg">
+          <label for="pc">Confirm password</label
+          ><input id="pc" type="password" autocomplete="new-password" />
+        </div>
+        <div class="err" id="ae" role="alert"></div>
+        <button class="btn full" id="ab">Create account</button>
+        <p class="mu auth-alt">
+          Already have an account? <a href="login.html"><b>Log in</b></a>
+        </p>
+      </form>
+    </main>
+    <div id="ftr"></div>
+    <script src="../js/utils/format.js"></script>
+    <script src="../js/utils/validators.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/services/http.js"></script>
+    <script src="../js/services/store.js"></script>
+    <script src="../js/services/hotelService.js"></script>
+    <script src="../js/services/authService.js"></script>
+    <script src="../js/services/bookingService.js"></script>
+    <script src="../js/services/favoriteService.js"></script>
+    <script src="../js/components/layout.js"></script>
+    <script src="../js/pages/auth.js"></script>
+  </body>
+</html>

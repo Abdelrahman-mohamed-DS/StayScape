@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Explore stays — StayScape</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="explore" data-root="../">
+    <div id="hdr"></div>
+    <main class="wrap">
+      <div class="ph">
+        <h1>Explore stays</h1>
+        <p class="mu" id="ct"></p>
+      </div>
+      <div class="xl">
+        <aside class="fp">
+          <h3>Filters</h3>
+          <div class="fg">
+            <label for="q">Destination or name</label
+            ><input id="q" class="flt" placeholder="Search…" />
+          </div>
+          <div class="fg">
+            <label for="pr">Max price per night: <b id="pv"></b></label
+            ><input
+              type="range"
+              id="pr"
+              class="flt"
+              min="100"
+              max="800"
+              step="10"
+              value="800"
+            />
+          </div>
+          <div class="fg">
+            <label for="tg2">Category</label
+            ><select id="tg2" class="flt">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="rt">Minimum rating</label
+            ><select id="rt" class="flt">
+              <option value="0">Any</option>
+              <option value="4.5">4.5+</option>
+              <option value="4.8">4.8+</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="so">Sort by</label
+            ><select id="so" class="flt">
+              <option value="rating">Top rated</option>
+              <option value="priceAsc">Price: low to high</option>
+              <option value="priceDesc">Price: high to low</option>
+            </select>
+          </div>
+        </aside>
+        <div class="grid" id="gr"></div>
+      </div>
+    </main>
+    <div id="ftr"></div>
+    <script src="../js/utils/format.js"></script>
+    <script src="../js/utils/validators.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/services/http.js"></script>
+    <script src="../js/services/store.js"></script>
+    <script src="../js/services/hotelService.js"></script>
+    <script src="../js/services/authService.js"></script>
+    <script src="../js/services/bookingService.js"></script>
+    <script src="../js/services/favoriteService.js"></script>
+    <script src="../js/components/layout.js"></script>
+    <script src="../js/pages/explore.js"></script>
+  </body>
+</html>

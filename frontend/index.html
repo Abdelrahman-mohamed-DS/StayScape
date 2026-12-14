@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Premium stays — StayScape</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="home" data-root="">
+    <div id="hdr"></div>
+    <section
+      class="hero"
+      style="
+        --hi: url(https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1800&q=70);
+      "
+    >
+      <div class="wrap">
+        <span class="eb">Premium stays & experiences</span>
+        <h1>Find your place. Feel somewhere new.</h1>
+        <p>
+          Hand-picked hotels, villas and retreats around the world, ready to
+          book in a few clicks.
+        </p>
+        <a
+          class="btn"
+          href="pages/explore.html"
+          style="background: #d8b98c; color: #172d29"
+          >Explore stays</a
+        >
+      </div>
+    </section>
+    <div class="wrap">
+      <form class="sbar" id="sf">
+        <div>
+          <label for="q">Destination</label
+          ><input id="q" placeholder="Santorini, Dubai, Paris…" />
+        </div>
+        <div><label for="in">Check-in</label><input type="date" id="in" /></div>
+        <div>
+          <label for="out">Check-out</label><input type="date" id="out" />
+        </div>
+        <div>
+          <label for="g">Guests</label
+          ><select id="g">
+            <option>1</option>
+            <option selected>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+        </div>
+        <button class="btn">Search</button>
+      </form>
+    </div>
+    <section class="s wrap">
+      <div class="sh">
+        <h2>Featured stays</h2>
+        <a class="btn ol sm" href="pages/explore.html">View all</a>
+      </div>
+      <div class="grid" id="fs"></div>
+    </section>
+    <section class="s wrap">
+      <div class="sh"><h2>Popular destinations</h2></div>
+      <div class="dest" id="ds"></div>
+    </section>
+    <section class="s wrap">
+      <div class="sh"><h2>Why book with StayScape</h2></div>
+      <div class="feat">
+        <div class="ft">
+          <b>✦</b>
+          <h3>Verified quality</h3>
+          <p class="mu">
+            Every property is reviewed by our team before it goes live.
+          </p>
+        </div>
+        <div class="ft">
+          <b>$</b>
+          <h3>Clear pricing</h3>
+          <p class="mu">
+            See the full total, taxes included, before you confirm.
+          </p>
+        </div>
+        <div class="ft">
+          <b>↺</b>
+          <h3>Flexible changes</h3>
+          <p class="mu">Manage or cancel upcoming trips from your profile.</p>
+        </div>
+      </div>
+      <div
+        class="cta"
+        style="
+          --hi: url(https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=70);
+        "
+      >
+        <h2>Your next stay is waiting</h2>
+        <p style="opacity: 0.85">
+          Pick your dates and book in under two minutes.
+        </p>
+        <a class="btn" href="pages/explore.html">Start exploring</a>
+      </div>
+    </section>
+    <div id="ftr"></div>
+    <script src="js/utils/format.js"></script>
+    <script src="js/utils/validators.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/services/http.js"></script>
+    <script src="js/services/store.js"></script>
+    <script src="js/services/hotelService.js"></script>
+    <script src="js/services/authService.js"></script>
+    <script src="js/services/bookingService.js"></script>
+    <script src="js/services/favoriteService.js"></script>
+    <script src="js/components/layout.js"></script>
+    <script src="js/pages/home.js"></script>
+  </body>
+</html>

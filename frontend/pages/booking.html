@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout — StayScape</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="booking" data-root="../">
+    <div id="hdr"></div>
+    <main class="wrap" id="main">
+      <div class="ph">
+        <h1>Confirm your booking</h1>
+        <p class="mu">Demo checkout — no real payment is taken.</p>
+      </div>
+      <div class="bl">
+        <form class="pn" id="bf" novalidate>
+          <h3>Guest details</h3>
+          <div class="fg">
+            <label for="nm">Full name</label
+            ><input id="nm" autocomplete="name" />
+            <div class="err" id="enm"></div>
+          </div>
+          <div class="f2">
+            <div class="fg">
+              <label for="em">Email</label><input id="em" type="email" />
+              <div class="err" id="eem"></div>
+            </div>
+            <div class="fg">
+              <label for="ph">Phone</label
+              ><input id="ph" placeholder="+20 100 000 0000" />
+              <div class="err" id="eph"></div>
+            </div>
+          </div>
+          <h3 style="margin-top: 12px">Payment</h3>
+          <div class="fg">
+            <label for="cd">Card number</label
+            ><input
+              id="cd"
+              inputmode="numeric"
+              placeholder="0000 0000 0000 0000"
+            />
+            <div class="err" id="ecd"></div>
+          </div>
+          <div class="err" id="fe" role="alert"></div>
+          <button class="btn full">Confirm booking</button>
+        </form>
+        <aside class="pn" id="sum"></aside>
+      </div>
+    </main>
+    <div id="ftr"></div>
+    <script src="../js/utils/format.js"></script>
+    <script src="../js/utils/validators.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/services/http.js"></script>
+    <script src="../js/services/store.js"></script>
+    <script src="../js/services/hotelService.js"></script>
+    <script src="../js/services/authService.js"></script>
+    <script src="../js/services/bookingService.js"></script>
+    <script src="../js/services/favoriteService.js"></script>
+    <script src="../js/components/layout.js"></script>
+    <script src="../js/pages/booking.js"></script>
+  </body>
+</html>
