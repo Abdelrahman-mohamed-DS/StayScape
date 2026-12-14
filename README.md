@@ -7,13 +7,15 @@ StayScape is a hotel / villa booking website. **Phase 1** was the front-end desi
 
 | Full name | Student ID | Main contribution |
 |-----------|-----------|-------------------|
-| _Member 1_ | _ID_ | _e.g. MongoDB + Mongoose models_ |
-| _Member 2_ | _ID_ | _e.g. Express API routes + error handling_ |
-| _Member 3_ | _ID_ | _e.g. seed.js + database integration_ |
-| _Member 4_ | _ID_ | _e.g. Frontend fetch layer, Landing, Listing, Details_ |
-| _Member 5_ | _ID_ | _e.g. Manage page, Reviews form, testing_ |
-
-> ✏️ Replace the rows above with your real team (names, student IDs, contributions) before submitting.
+| عبدالرحمن محمد ابراهيم (Team Leader) | 2401241678 | MongoDB + Mongoose models |
+| محمد اشرف سعد | 2401244065 | Express API routes + error handling |
+| عمر خالد محمد | 2401244613 | seed.js + database integration |
+| عمر غريب ابراهيم | 2401243067 | Frontend fetch layer (services) |
+| عمر محمد ابراهيم | 2401245460 | Landing + Listing pages |
+| عبدالله ابوالدهب خلاف | 2401245052 | Details page + Reviews form |
+| Abdullah Ashraf said Elsayed | 2401241906 | Booking + My trips pages |
+| Ammar Yasser Zaki Mohamed Mahmoud | 2401249162 | Manage page (add / edit / delete) |
+| Mohamed Asaad Mohamed | 2401242242 | Testing + documentation |
 
 ## Tech stack
 
@@ -132,7 +134,6 @@ Favorites and the demo login from Phase 1 remain in the browser (`localStorage`)
 |---|---|---|
 | Landing | ![](docs/screenshots/landing-light.png) | ![](docs/screenshots/landing-dark.png) |
 | Listing | ![](docs/screenshots/listing-light.png) | ![](docs/screenshots/listing-dark.png) |
-| Details + review form | ![](docs/screenshots/details-light.png) | ![](docs/screenshots/details-dark.png) |
+| Details + review form | ![](docs/screenshots/details-light.png) | — |
+| My trips | ![](docs/screenshots/trips-light.png) | ![](docs/screenshots/trips-dark.png) |
 | Manage | ![](docs/screenshots/manage-light.png) | ![](docs/screenshots/manage-dark.png) |
-
-> ✏️ These screenshots were generated automatically in an offline environment, so photos appear as plain color blocks. Re-take them on your machine (with internet) and overwrite the files in `docs/screenshots/` before submitting.
