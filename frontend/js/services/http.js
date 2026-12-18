@@ -1,6 +1,5 @@
 /* ApiError mirrors the JSON error the Express API returns: { status, message, details }.
-   Net.request is the single fetch() wrapper used by every service that talks to the backend.
-   Net.delay is only used by the few Phase 1 features that are still simulated (bookings, favorites, auth). */
+   Net.request is the single fetch() wrapper used by each MongoDB-backed service. */
 class ApiError extends Error {
   constructor(status, message, details = []) {
     super(message);
@@ -33,7 +32,7 @@ const Net = {
     } catch (e) {
       throw new ApiError(
         0,
-        "Cannot reach the server. Start the backend (npm run dev) and open http://localhost:3000.",
+        "Cannot reach the server. Start MongoDB and the backend (npm run dev from the project root), then open the site from the backend URL.",
       );
     }
     let data = null;

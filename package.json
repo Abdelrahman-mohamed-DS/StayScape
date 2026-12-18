@@ -1,0 +1,15 @@
+{
+  "name": "stayscape",
+  "version": "2.1.0",
+  "private": true,
+  "description": "StayScape hotel discovery and booking platform",
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "seed": "npm run seed --workspace=stayscape-backend",
+    "dev": "npm run dev --workspace=stayscape-backend",
+    "start": "npm run start --workspace=stayscape-backend",
+    "check": "node scripts/check-project.js"
+  }
+}

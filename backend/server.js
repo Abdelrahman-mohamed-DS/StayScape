@@ -11,8 +11,9 @@ const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/stayscape";
 
 const app = express();
+app.disable("x-powered-by");
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "1mb" }));
 
 /* ---------- helpers ---------- */
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
@@ -29,6 +30,15 @@ function hotelPayload(body) {
   if (data.amenities !== undefined) data.amenities = toList(data.amenities);
   return data;
 }
+
+/* ---------- Health check ---------- */
+app.get("/api/health", (_req, res) => {
+  res.status(200).json({
+    status: "ok",
+    service: "StayScape API",
+    database: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+  });
+});
 
 /* ---------- Hotels (main collection) ---------- */
 
@@ -50,18 +60,23 @@ app.get("/api/hotels", wrap(async (req, res) => {
   for (const [key, val] of Object.entries({ minPrice, maxPrice, minRating, limit })) {
     if (val !== undefined && val !== "" && !Number.isFinite(Number(val))) return fail(res, 400, `${key} must be a number`);
   }
-  if (minPrice || maxPrice) {
+  if (minPrice !== undefined && Number(minPrice) < 0) return fail(res, 400, "minPrice cannot be negative");
+  if (maxPrice !== undefined && Number(maxPrice) < 0) return fail(res, 400, "maxPrice cannot be negative");
+  if (minPrice !== undefined && maxPrice !== undefined && Number(minPrice) > Number(maxPrice)) return fail(res, 400, "minPrice cannot exceed maxPrice");
+  if (minRating !== undefined && (Number(minRating) < 0 || Number(minRating) > 5)) return fail(res, 400, "minRating must be between 0 and 5");
+  if (limit !== undefined && (Number(limit) < 1 || !Number.isInteger(Number(limit)) || Number(limit) > 100)) return fail(res, 400, "limit must be an integer between 1 and 100");
+  if (minPrice !== undefined || maxPrice !== undefined) {
     filter.pricePerNight = {};
-    if (minPrice) filter.pricePerNight.$gte = Number(minPrice);
-    if (maxPrice) filter.pricePerNight.$lte = Number(maxPrice);
+    if (minPrice !== undefined) filter.pricePerNight.$gte = Number(minPrice);
+    if (maxPrice !== undefined) filter.pricePerNight.$lte = Number(maxPrice);
   }
-  if (minRating) filter.avgRating = { $gte: Number(minRating) };
+  if (minRating !== undefined) filter.avgRating = { $gte: Number(minRating) };
 
   const sorts = { rating: { avgRating: -1, name: 1 }, priceAsc: { pricePerNight: 1 }, priceDesc: { pricePerNight: -1 }, newest: { createdAt: -1 } };
   if (sort && !sorts[sort]) return fail(res, 400, "sort must be one of: " + Object.keys(sorts).join(", "));
 
   let query = Hotel.find(filter).sort(sorts[sort] || sorts.rating);
-  if (limit && Number(limit) > 0) query = query.limit(Math.floor(Number(limit)));
+  if (limit !== undefined) query = query.limit(Number(limit));
   const items = await query;
   res.status(200).json({ items, total: items.length });
 }));
@@ -147,9 +162,14 @@ const isoDay = (offset = 0) => {
 
 // GET /api/bookings  — optional filters: ?scope=upcoming|previous, ?status=, ?hotelId=
 app.get("/api/bookings", wrap(async (req, res) => {
-  const { scope, status, hotelId } = req.query;
+  const { scope, status, hotelId, email } = req.query;
   const filter = {};
 
+  if (email !== undefined) {
+    const cleanEmail = String(email).trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) return fail(res, 400, "Invalid email");
+    filter.email = cleanEmail;
+  }
   if (hotelId !== undefined) {
     if (!isId(hotelId)) return fail(res, 400, "Invalid hotelId");
     filter.hotelId = hotelId;
@@ -203,11 +223,13 @@ app.post("/api/bookings", wrap(async (req, res) => {
   const hotel = await Hotel.findById(hotelId);
   if (!hotel) return fail(res, 404, "This stay could not be found.");
 
-  const inDate = checkIn ? new Date(`${String(checkIn).slice(0, 10)}T00:00:00.000Z`) : null;
-  const outDate = checkOut ? new Date(`${String(checkOut).slice(0, 10)}T00:00:00.000Z`) : null;
+  const rawIn = String(checkIn || "").slice(0, 10);
+  const rawOut = String(checkOut || "").slice(0, 10);
+  const inDate = /^\d{4}-\d{2}-\d{2}$/.test(rawIn) ? new Date(`${rawIn}T00:00:00.000Z`) : null;
+  const outDate = /^\d{4}-\d{2}-\d{2}$/.test(rawOut) ? new Date(`${rawOut}T00:00:00.000Z`) : null;
   const details = [];
-  if (!inDate || Number.isNaN(inDate.getTime())) details.push("Valid checkIn date is required.");
-  if (!outDate || Number.isNaN(outDate.getTime())) details.push("Valid checkOut date is required.");
+  if (!inDate || Number.isNaN(inDate.getTime()) || inDate.toISOString().slice(0, 10) !== rawIn) details.push("Valid checkIn date is required.");
+  if (!outDate || Number.isNaN(outDate.getTime()) || outDate.toISOString().slice(0, 10) !== rawOut) details.push("Valid checkOut date is required.");
   if (inDate && outDate && !Number.isNaN(inDate.getTime()) && !Number.isNaN(outDate.getTime())) {
     if (outDate <= inDate) details.push("Check-out must be after check-in.");
     if (inDate < isoDay(0)) details.push("Check-in cannot be in the past.");
@@ -288,13 +310,21 @@ app.use((err, req, res, _next) => {
   fail(res, 500, "Internal server error");
 });
 
-mongoose
-  .connect(MONGO_URI, { serverSelectionTimeoutMS: 8000 })
-  .then(() => {
+async function startServer() {
+  try {
+    await mongoose.connect(MONGO_URI, { serverSelectionTimeoutMS: 8000 });
     console.log("MongoDB connected");
-    app.listen(PORT, () => console.log(`StayScape running on http://localhost:${PORT}`));
-  })
-  .catch((err) => {
+    const server = app.listen(PORT, () => console.log(`StayScape running on http://localhost:${PORT}`));
+    return server;
+  } catch (err) {
     console.error("MongoDB connection failed:", err.message);
-    process.exit(1);
-  });
+    process.exitCode = 1;
+    throw err;
+  }
+}
+
+if (require.main === module) {
+  startServer().catch(() => {});
+}
+
+module.exports = { app, startServer };

@@ -1,139 +1,168 @@
-# StayScape — Premium Stays & Experiences (Phase 2)
-
-StayScape is a hotel / villa booking website. **Phase 1** was the front-end design (landing, explore, details, booking, profile, login/register, light & dark mode).
-**Phase 2** turns it into a full-stack web application: an **Express + MongoDB** back-end stores the stays and the visitors' reviews, and every page loads its data from the REST API with `fetch()`. Everything you add, edit or delete is saved permanently in MongoDB and is still there after restarting the server.
-
-## Team
-
-| Full name | Student ID | Main contribution |
-|-----------|-----------|-------------------|
-| عبدالرحمن محمد ابراهيم (Team Leader) | 2401241678 | Manage page (add / edit / delete) |
-| محمد اشرف سعد | 2401244065 | Express API routes + error handling |
-| عمر خالد محمد | 2401244613 | seed.js + database integration |
-| عمر غريب ابراهيم | 2401243067 | Frontend fetch layer (services) |
-| عمر محمد ابراهيم | 2401245460 | Landing + Listing pages |
-| عبدالله ابوالدهب خلاف | 2401245052 | Details page + Reviews form |
-| Abdullah Ashraf said Elsayed | 2401241906 | Booking + My trips pages |
-| Ammar Yasser Zaki Mohamed Mahmoud | 2401249162 | MongoDB + Mongoose models |
-| Mohamed Asaad Mohamed | 2401242242 | Testing + documentation |
+# StayScape — Hotel Booking & Discovery Platform
 
 ## Tech stack
 
 | Layer | Technology |
-|-------|-----------|
-| Front-end | HTML5, CSS3 (design tokens, light/dark theme), vanilla JavaScript (`fetch()`, no frameworks) |
+|---|---|
+| Front-end | HTML5, CSS3, vanilla JavaScript, `fetch()` |
 | Back-end | Node.js, Express 4, CORS, dotenv |
 | Database | MongoDB with Mongoose 8 |
-| Dev tools | nodemon |
+| Development | nodemon, npm workspaces |
+
+No front-end framework, page builder, Firebase, or `json-server` is used.
 
 ## Project structure
 
-```
+```text
 StayScape/
 ├── backend/
-│   ├── server.js          Express app + all API routes + error handling
-│   ├── seed.js            npm run seed  → fills MongoDB
-│   ├── data.js            12 stays + 14 reviews + 5 bookings used by seed.js
-│   ├── package.json
-│   ├── .env.example       copy to .env (git-ignored)
-│   └── models/
-│       ├── Hotel.js       main collection
-│       ├── Review.js      visitor collection (reviews)
-│       └── Booking.js     visitor collection (bookings)
+│   ├── models/
+│   │   ├── Hotel.js           # Main collection
+│   │   ├── Review.js          # Visitor-created second collection
+│   │   └── Booking.js         # Reservations
+│   ├── .env.example
+│   ├── data.js                # Seed source data
+│   ├── seed.js                # Seeds MongoDB
+│   ├── server.js              # Express API and static front-end hosting
+│   └── package.json
 ├── frontend/
-│   ├── index.html         Landing page
-│   ├── pages/             explore (listing), details, manage, booking, profile, login, register
-│   ├── css/style.css      Phase 1 design (light + dark)
-│   └── js/                config, services (fetch layer), components, pages
-├── docs/screenshots/
+│   ├── assets/                # Local StayScape photos and image fallbacks
+│   ├── css/style.css
+│   ├── js/
+│   │   ├── components/        # Shared navigation, footer, UI components
+│   │   ├── pages/              # Page-specific interactions
+│   │   ├── services/           # fetch() API services and local preferences
+│   │   └── utils/
+│   ├── pages/                  # Explore, Details, Booking, Manage, Profile, Login, Register
+│   └── index.html              # Figma-based landing page
+├── docs/
+│   ├── phase1/                  # Phase 1 front-end notes
+│   └── screenshots/             # Light/dark page screenshots
+├── package.json                # Root npm workspace commands
+├── package-lock.json
 ├── README.md
-└── .gitignore             node_modules/  and  .env
+└── .gitignore
 ```
 
-The Express server also serves the `frontend/` folder, so the whole site runs on **http://localhost:3000**.
+The Express server hosts the frontend as well as the API. After starting it, open `http://localhost:3000`.
 
-## How to run
+## Requirements and run instructions
 
-**Requirements:** [Node.js](https://nodejs.org) 18+ and [MongoDB](https://www.mongodb.com/try/download/community) running locally (default `mongodb://127.0.0.1:27017`) — or a free MongoDB Atlas connection string.
+Install **Node.js 18 or later** and start a local **MongoDB** service, or provide a MongoDB Atlas connection string.
+
+From the project root:
 
 ```bash
-cd backend
-npm install        # 1. install dependencies
-npm run seed       # 2. fill MongoDB (12 stays + 14 reviews)
-npm run dev        # 3. start the server (nodemon)
+# 1. Install dependencies for the backend workspace
+npm install
+
+# Optional: run the dependency-free project integrity checks
+npm run check
+
+# 2. Configure MongoDB (first run only)
+cp backend/.env.example backend/.env
+# Edit backend/.env if your MongoDB URI or port differs from the defaults.
+
+# 3. Seed the database with sample stays, reviews, and example bookings
+npm run seed
+
+# 4. Start the development server
+npm run dev
 ```
 
-Then open **http://localhost:3000**.
+Then open **http://localhost:3000**. For a production-style start, use `npm start`.
 
-### Environment variables (`backend/.env`)
+### Environment variables
 
-Copy `backend/.env.example` to `backend/.env`:
+The optional file is `backend/.env` (copy from `backend/.env.example`).
 
-| Variable | Default | Meaning |
-|----------|---------|---------|
-| `PORT` | `3000` | Port of the web server |
-| `MONGO_URI` | `mongodb://127.0.0.1:27017/stayscape` | MongoDB connection string (local or Atlas) |
+| Variable | Default | Description |
+|---|---|---|
+| `PORT` | `3000` | HTTP server port |
+| `MONGO_URI` | `mongodb://127.0.0.1:27017/stayscape` | Local MongoDB or MongoDB Atlas connection string |
 
-If `.env` is missing the defaults above are used. `.env` is listed in `.gitignore` and is never uploaded.
+The `.env` file and all `node_modules` directories are ignored by Git. Do not commit credentials or connection strings.
 
-> If you open the HTML files with VS Code Live Server instead, the front-end automatically calls the API on `http://localhost:3000/api` (CORS is enabled).
+## Database models
 
-## Database
+### `hotels` — main collection
 
-**`hotels`** (main collection) — `name`\*, `city`\*, `country`\*, `tag`\* (category), `pricePerNight`\*, `avgRating`, `reviewCount`, `imageUrl`\*, `gallery[]`, `amenities[]`, `description`\*, `createdAt`, `updatedAt`
+The main collection contains 12 realistic seeded stays. Fields include `name`*, `city`*, `country`*, `tag`*, `pricePerNight`*, `avgRating`, `reviewCount`, `imageUrl`*, `gallery[]`, `amenities[]`, `description`*, and timestamps.
 
-**`reviews`** (created by visitors) — `hotelId`\* (ref → hotels), `username`\*, `email`\*, `rating`\* (1–5), `comment`\*, `createdAt`
+### `reviews` — visitor-created second collection
 
-**`bookings`** (created by visitors) — `hotelId`\* (ref → hotels), `customerName`\*, `email`\*, `phone`\*, `checkIn`\*, `checkOut`\*, `guests`\* (1–6), `subtotal`\*, `taxes`\*, `total`\*, `reference`\*, `status`, `createdAt`
+Visitors submit reviews on a hotel's Details page. Fields include `hotelId`*, `username`*, `email`*, `rating`* (1–5), `comment`*, and `createdAt`. The API does not expose the reviewer's email in public responses. A new review also recalculates the related hotel's average rating and review count.
 
-\* required. The visitor's e-mail is stored but never returned by the API.
+### `bookings` — visitor-created reservations
 
-## API routes
+Reservations store `hotelId`*, `customerName`*, `email`*, `phone`*, `checkIn`*, `checkOut`*, `guests`* (1–6), `subtotal`*, `taxes`*, `total`*, `reference`*, `status`, and `createdAt`. Pricing is calculated by the backend from the current hotel rate; overlapping confirmed reservations for the same hotel/email are rejected.
+
+`*` indicates a required field.
+
+## API reference
 
 Base URL: `http://localhost:3000/api`
 
-| Method | Route | Description | Success | Errors |
-|--------|-------|-------------|---------|--------|
-| GET | `/hotels` | All stays. Filters: `q` (name/city/country/tag), `tag` (or `category`), `city`, `country`, `minPrice`, `maxPrice`, `minRating`; also `sort` = `rating` \| `priceAsc` \| `priceDesc` \| `newest`, `limit` | 200 | 400 invalid filter value |
-| GET | `/hotels/:id` | One stay | 200 | 400 invalid id · 404 not found |
-| POST | `/hotels` | Add a stay | 201 | 400 missing / invalid data |
-| PUT | `/hotels/:id` | Edit a stay | 200 | 400 invalid id or data · 404 not found |
-| DELETE | `/hotels/:id` | Delete a stay (and its reviews) | 200 | 400 invalid id · 404 not found |
-| GET | `/reviews` | All reviews (optional `?hotelId=`) | 200 | 400 invalid hotelId |
-| POST | `/reviews` | Add a review (updates the stay's rating) | 201 | 400 missing / invalid data · 404 stay not found |
-| GET | `/bookings` | All bookings (optional `?scope=upcoming\|previous`, `?status=`, `?hotelId=`) | 200 | 400 invalid filter |
-| POST | `/bookings` | Create a booking (calculates pricing & checks conflicts) | 201 | 400 invalid data · 404 stay not found · 409 date conflict |
-| PATCH | `/bookings/:id/cancel` | Cancel a confirmed booking | 200 | 400 invalid id · 404 not found · 409 already cancelled |
+| Method | Route | Description | Expected errors |
+|---|---|---|---|
+| GET | `/health` | API and MongoDB connection status | — |
+| GET | `/hotels` | List stays. Filters: `q`, `tag`/`category`, `city`, `country`, `minPrice`, `maxPrice`, `minRating`; sort: `rating`, `priceAsc`, `priceDesc`, `newest`; optional `limit` | 400 invalid filter |
+| GET | `/hotels/:id` | Get one stay | 400 invalid ID; 404 not found |
+| POST | `/hotels` | Create a stay | 400 missing/invalid data |
+| PUT | `/hotels/:id` | Update a stay | 400 invalid ID/data; 404 not found |
+| DELETE | `/hotels/:id` | Delete a stay and its reviews | 400 invalid ID; 404 not found |
+| GET | `/reviews` | List reviews; optional `?hotelId=` filter | 400 invalid hotel ID |
+| POST | `/reviews` | Create a visitor review and update hotel rating | 400 missing/invalid data; 404 stay not found |
+| GET | `/bookings` | List bookings; optional `scope=upcoming\|previous`, `status`, and `hotelId` filters | 400 invalid filter |
+| POST | `/bookings` | Create a booking; backend calculates total and checks date conflicts | 400 invalid data; 404 stay not found; 409 conflict |
+| PATCH | `/bookings/:id/cancel` | Cancel a confirmed booking | 400 invalid ID; 404 not found; 409 cannot cancel |
 
-Errors always look like `{ "status": 400, "message": "Validation failed", "details": ["city is required"] }`.
+API errors use a consistent JSON shape:
 
-Examples: `GET /api/hotels?tag=Boutique` · `GET /api/hotels?q=egypt&maxPrice=200&sort=priceAsc`
+```json
+{
+  "status": 400,
+  "message": "Validation failed",
+  "details": ["city is required"]
+}
+```
 
-## Pages and how they use the API
+## Pages and data flow
 
-| Page | File | API usage |
-|------|------|-----------|
-| Landing | `index.html` | Featured stays + popular destinations ← `GET /api/hotels` |
-| Listing | `pages/explore.html` | All stays with search / category / price / rating / sort filters ← `GET /api/hotels?...` |
-| Details | `pages/details.html?id=…` | `GET /api/hotels/:id`, `GET /api/reviews?hotelId=`, review form → `POST /api/reviews` |
-| Booking | `pages/booking.html?id=…` | Checkout form → `POST /api/bookings` |
-| My trips | `pages/profile.html` | Upcoming & previous bookings ← `GET /api/bookings?scope=…`, cancel → `PATCH /api/bookings/:id/cancel` |
-| Manage | `pages/manage.html` | Add / Edit / Delete → `POST`, `PUT`, `DELETE /api/hotels` |
+| Page | File | Data and actions |
+|---|---|---|
+| Landing | `frontend/index.html` | Featured hotel cards from `GET /api/hotels`; guest testimonials from `GET /api/reviews`; light/dark theme toggle |
+| Listing | `frontend/pages/explore.html` | Fetches all stays and applies search, category, price, rating, and sort filters |
+| Details | `frontend/pages/details.html?id=…` | Fetches one hotel and its reviews; visitor review form submits with `POST /api/reviews` |
+| Booking | `frontend/pages/booking.html?id=…` | Fetches the selected hotel and creates reservations with `POST /api/bookings` |
+| Manage | `frontend/pages/manage.html` | Adds, edits, and deletes hotels using POST, PUT, and DELETE |
+| My trips | `frontend/pages/profile.html` | Fetches upcoming/previous reservations and supports cancellation |
+| Login / Register | `frontend/pages/login.html`, `register.html` | Demonstration client-side account flow; not a server-authentication system |
 
-Favorites and the demo login from Phase 1 remain in the browser (`localStorage`), while stays, reviews, and bookings are stored in MongoDB.
-
-## Testing persistence
-
-1. `npm run seed`, `npm run dev`, open the **Manage** page and add a stay.
-2. It appears in **Explore**. Stop the server (`Ctrl+C`) and start it again (`npm run dev`).
-3. The stay is still there — it lives in MongoDB, not in a JavaScript array.
+Hotel listings, details, reviews, bookings, and management data are fetched from the Express API. Theme preference, favorites, and the demonstration login/profile remain browser-local; there is no claim of server-side user authentication.
 
 ## Screenshots
 
-| | Light | Dark |
+| Page | Light | Dark |
 |---|---|---|
-| Landing | ![](docs/screenshots/landing-light.png) | ![](docs/screenshots/landing-dark.png) |
-| Listing | ![](docs/screenshots/listing-light.png) | ![](docs/screenshots/listing-dark.png) |
-| Details + review form | ![](docs/screenshots/details-light.png) | ![](docs/screenshots/details-dark.png) |
-| My trips | ![](docs/screenshots/trips-light.png) | ![](docs/screenshots/trips-dark.png) |
-| Manage | ![](docs/screenshots/manage-light.png) | ![](docs/screenshots/manage-dark.png) |
+| Landing | ![StayScape landing page — light](docs/screenshots/landing-light.png) | ![StayScape landing page — dark](docs/screenshots/landing-dark.png) |
+| Listing | ![StayScape listing — light](docs/screenshots/listing-light.png) | ![StayScape listing — dark](docs/screenshots/listing-dark.png) |
+| Details | ![StayScape details — light](docs/screenshots/details-light.png) | ![StayScape details — dark](docs/screenshots/details-dark.png) |
+| Manage | ![StayScape manage — light](docs/screenshots/manage-light.png) | ![StayScape manage — dark](docs/screenshots/manage-dark.png) |
+
+## Checks and persistence
+
+`npm run check` validates the project layout, npm workspace scripts, seeded document count, API route declarations, required pages, ignore rules, and screenshot assets. It is a static integrity check, not a replacement for running Express against MongoDB.
+
+To verify persistence end to end:
+
+1. Start MongoDB and run `npm run seed` followed by `npm run dev`.
+2. Open **Manage**, add a stay, and verify that it appears in Explore and on the landing page.
+3. Restart the server and reload the page. The stay remains because it was saved in MongoDB.
+
+## Before submission
+
+- Replace the team placeholders with the full names, student IDs, and each member's main contribution.
+- Run the project against a real local MongoDB or MongoDB Atlas instance and verify the persistence workflow.
+- Push the full `backend/`, `frontend/`, and `docs/` folders to the team's public GitHub repository; keep `.env` and `node_modules/` out of the repository.
+- Open the public repository in a private/incognito browser window and submit the repository through the course form.

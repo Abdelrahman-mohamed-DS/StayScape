@@ -24,7 +24,7 @@
   }
 
   $("#sum").innerHTML =
-    `<div class="ci" style="height:160px;border-radius:12px;background-image:url('${Fmt.esc(Fmt.sized(hotel.imageUrl, 600))}')"></div><h3 style="margin:16px 0 2px">${Fmt.esc(hotel.name)}</h3><p class="mu" style="margin-bottom:12px">${Fmt.esc(hotel.city)}, ${Fmt.esc(hotel.country)}</p>
+    `<div class="ci" style="height:160px;border-radius:12px;--stay-image:${Fmt.cssImage(Fmt.sized(hotel.imageUrl, 600))}"></div><h3 style="margin:16px 0 2px">${Fmt.esc(hotel.name)}</h3><p class="mu" style="margin-bottom:12px">${Fmt.esc(hotel.city)}, ${Fmt.esc(hotel.country)}</p>
   <div class="pr"><span>Dates</span><span>${checkIn} → ${checkOut}</span></div><div class="pr"><span>Guests</span><span>${guests}</span></div><div class="pr"><span>${Fmt.money(quote.pricePerNight)} × ${quote.nights} nights</span><span>${Fmt.money(quote.subtotal)}</span></div><div class="pr"><span>Taxes & fees</span><span>${Fmt.money(quote.taxes)}</span></div><div class="pr t"><span>Total</span><span>${Fmt.money(quote.total)}</span></div>`;
   $("#nm").value = user.name;
   $("#em").value = user.email;

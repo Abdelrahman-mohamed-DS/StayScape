@@ -1,7 +1,14 @@
+# Node dependencies
 node_modules/
 **/node_modules/
+
+# Local configuration and secrets
 .env
-.env.*
-!.env.example
-.DS_Store
+backend/.env
+**/.env
+
+# Logs and local operating-system files
 *.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

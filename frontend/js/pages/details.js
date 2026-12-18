@@ -35,7 +35,7 @@
       : `<p class="mu">No reviews yet — be the first to share your stay.</p>`;
 
   main.innerHTML = `<div class="ph"><span class="tag">${Fmt.esc(h.tag)}</span><h1 style="margin-top:10px">${Fmt.esc(h.name)}</h1><p class="mu" id="hm">${meta()}</p></div>
-  <div class="gal"><div class="gm" id="gm" style="background-image:url('${Fmt.esc(Fmt.sized(gallery[0], 1400))}')"></div><div class="gt">${gallery.map((u, k) => `<button class="${k ? "" : "on"}" data-u="${Fmt.esc(u)}" style="background-image:url('${Fmt.esc(Fmt.sized(u, 400))}')" aria-label="Photo ${k + 1}"></button>`).join("")}</div></div>
+  <div class="gal"><div class="gm" id="gm" style="--stay-image:${Fmt.cssImage(Fmt.sized(gallery[0], 1400))}"></div><div class="gt">${gallery.map((u, k) => `<button class="${k ? "" : "on"}" data-u="${Fmt.esc(u)}" style="--stay-image:${Fmt.cssImage(Fmt.sized(u, 400))}" aria-label="Photo ${k + 1}"></button>`).join("")}</div></div>
   <div class="dl"><div><h2>About this stay</h2><p class="mu">${Fmt.esc(h.description)}</p>
   <h2>What's included</h2><div class="am">${h.amenities.map((a) => `<span>✓ ${Fmt.esc(a)}</span>`).join("")}</div>
   <h2>Guest reviews</h2><div id="rl">${reviewList(reviews)}</div>
@@ -57,7 +57,7 @@
   $$(".gt button").forEach(
     (b) =>
       (b.onclick = () => {
-        $("#gm").style.backgroundImage = `url('${Fmt.sized(b.dataset.u, 1400)}')`;
+        $("#gm").style.setProperty("--stay-image", Fmt.cssImage(Fmt.sized(b.dataset.u, 1400)));
         $$(".gt button").forEach((x) => x.classList.remove("on"));
         b.classList.add("on");
       }),

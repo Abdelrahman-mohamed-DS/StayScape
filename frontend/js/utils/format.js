@@ -17,6 +17,17 @@ const Fmt = {
     /images\.unsplash\.com/.test(url)
       ? url + (url.includes("?") ? "&" : "?") + "w=" + w
       : url,
+  // Accept only HTTP(S) URLs before placing API data in a CSS image declaration.
+  cssImage: (url) => {
+    try {
+      const parsed = new URL(String(url || ""), location.href);
+      if (!["http:", "https:"].includes(parsed.protocol)) throw new Error("Unsupported image URL protocol");
+      return `url('${parsed.href.replaceAll("'", "%27")}')`;
+    } catch {
+      const localFallback = `${document.body?.dataset.root || ""}assets/stayscape-hero.jpg`;
+      return `url('${localFallback}')`;
+    }
+  },
   // Escape text coming from the database before putting it into innerHTML.
   esc: (s) =>
     String(s ?? "").replace(

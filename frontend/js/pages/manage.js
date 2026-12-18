@@ -10,7 +10,7 @@
   const f = (k) => $("#f-" + k);
 
   const row = (h) =>
-    `<div class="bk"><div class="th" style="background-image:url('${Fmt.esc(Fmt.sized(h.imageUrl, 400))}')"></div>
+    `<div class="bk"><div class="th" style="--stay-image:${Fmt.cssImage(Fmt.sized(h.imageUrl, 400))}"></div>
       <div><span class="tag">${Fmt.esc(h.tag)}</span><h3 style="font-size:20px;margin:6px 0 0">${Fmt.esc(h.name)}</h3>
       <p class="mu">${Fmt.esc(h.city)}, ${Fmt.esc(h.country)} · ${Fmt.money(h.pricePerNight)} / night · ★ ${h.avgRating}</p></div>
       <div class="acts"><button class="btn ol sm" data-edit="${Fmt.esc(h.id)}">Edit</button><button class="btn dg sm" data-del="${Fmt.esc(h.id)}">Delete</button></div></div>`;

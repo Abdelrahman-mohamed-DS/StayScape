@@ -2,102 +2,111 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Premium stays — StayScape</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#23262d" />
+    <meta name="description" content="Discover handpicked hotels, villas and retreats with StayScape. Find your perfect stay and book with confidence." />
+    <title>StayScape — Find Your Perfect Stay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body data-page="home" data-root="">
     <div id="hdr"></div>
-    <section
-      class="hero"
-      style="
-        --hi: url(https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1800&q=70);
-      "
-    >
-      <div class="wrap">
-        <span class="eb">Premium stays & experiences</span>
-        <h1>Find your place. Feel somewhere new.</h1>
-        <p>
-          Hand-picked hotels, villas and retreats around the world, ready to
-          book in a few clicks.
-        </p>
-        <a
-          class="btn"
-          href="pages/explore.html"
-          style="background: #d8b98c; color: #172d29"
-          >Explore stays</a
-        >
-      </div>
-    </section>
-    <div class="wrap">
-      <form class="sbar" id="sf">
-        <div>
-          <label for="q">Destination</label
-          ><input id="q" placeholder="Santorini, Dubai, Paris…" />
+    <main class="ss-page" id="home">
+      <section class="ss-hero" aria-labelledby="hero-title">
+        <div class="ss-hero-shade"></div>
+        <div class="ss-hero-copy">
+          <h1 id="hero-title">Find Your Perfect Stay — Unwind in Comfort, Anywhere</h1>
+          <p>Discover handpicked hotels and retreats that bring comfort, character, and unforgettable experiences together.</p>
         </div>
-        <div><label for="in">Check-in</label><input type="date" id="in" /></div>
-        <div>
-          <label for="out">Check-out</label><input type="date" id="out" />
+        <a class="ss-scroll" href="#about" aria-label="Scroll to About StayScape"><span></span></a>
+      </section>
+
+      <section class="ss-about" id="about" aria-labelledby="about-title">
+        <div class="ss-award" aria-label="35 years of experience">
+          <strong>12</strong><span>curated<br />stays</span>
+          <i aria-hidden="true">✦</i>
         </div>
-        <div>
-          <label for="g">Guests</label
-          ><select id="g">
-            <option>1</option>
-            <option selected>2</option>
-            <option>3</option>
-            <option>4</option>
-          </select>
+        <div class="ss-about-heading">
+          <p class="ss-eyebrow">About StayScape</p>
+          <h2 id="about-title">Where Every Stay Becomes a Story Worth Remembering</h2>
         </div>
-        <button class="btn">Search</button>
-      </form>
-    </div>
-    <section class="s wrap">
-      <div class="sh">
-        <h2>Featured stays</h2>
-        <a class="btn ol sm" href="pages/explore.html">View all</a>
-      </div>
-      <div class="grid" id="fs"></div>
-    </section>
-    <section class="s wrap">
-      <div class="sh"><h2>Popular destinations</h2></div>
-      <div class="dest" id="ds"></div>
-    </section>
-    <section class="s wrap">
-      <div class="sh"><h2>Why book with StayScape</h2></div>
-      <div class="feat">
-        <div class="ft">
-          <b>✦</b>
-          <h3>Verified quality</h3>
-          <p class="mu">
-            Every property is reviewed by our team before it goes live.
-          </p>
+        <p class="ss-about-copy">At StayScape, we believe every journey deserves a place that feels like your own. We bring together thoughtfully selected hotels, private villas, and hidden retreats — each chosen for its character, comfort, and sense of place. From the first search to the final morning, our goal is to make every part of your stay feel effortless.</p>
+      </section>
+
+      <section class="ss-tiles" aria-label="Featured stays">
+        <div id="ss-stay-tiles" class="ss-tile-grid">
+          <div class="ss-loading">Discovering stays…</div>
         </div>
-        <div class="ft">
-          <b>$</b>
-          <h3>Clear pricing</h3>
-          <p class="mu">
-            See the full total, taxes included, before you confirm.
-          </p>
+      </section>
+
+      <section class="ss-services" id="services" aria-labelledby="services-title">
+        <div class="ss-service-top">
+          <div class="ss-service-intro">
+            <p class="ss-eyebrow">Our Services</p>
+            <h2 id="services-title">Experience Comfort, Convenience, and Care</h2>
+          </div>
+          <article class="ss-service-card">
+            <span class="ss-line-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 11.5c6.7-6.2 17.3-6.2 24 0M8 15.5c4.5-4.1 11.5-4.1 16 0M12 19.5c2.3-2.1 5.7-2.1 8 0"/><circle cx="16" cy="24.2" r="1.2" fill="currentColor" stroke="none"/></svg></span><h3>Wi-Fi</h3><p>Stay connected wherever your journey takes you, with reliable access in every stay.</p>
+          </article>
+          <article class="ss-service-card">
+            <span class="ss-line-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h24l-2-8H8l-4 8Z"/><path d="m10 13 2-6h8l2 6"/><circle cx="10" cy="22" r="2"/><circle cx="22" cy="22" r="2"/></svg></span><h3>Parking</h3><p>Arrive with ease and enjoy convenient parking options at selected properties.</p>
+          </article>
+          <article class="ss-service-card">
+            <span class="ss-line-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 24 16-16M6 12l6-6 4 4-6 6M17 22l5-5 5 5-5 5z"/><path d="m12 16 4 4"/></svg></span><h3>Housekeeping</h3><p>Relax in refreshed, welcoming spaces cared for throughout your visit.</p>
+          </article>
         </div>
-        <div class="ft">
-          <b>↺</b>
-          <h3>Flexible changes</h3>
-          <p class="mu">Manage or cancel upcoming trips from your profile.</p>
+        <div class="ss-service-bottom">
+          <article class="ss-service-card"><span class="ss-line-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="20" height="24" rx="2"/><circle cx="16" cy="18" r="5"/><path d="M10 8h4M18 8h4M11 25h10"/></svg></span><h3>Laundry</h3><p>Little details taken care of, so you can focus on enjoying the journey.</p></article>
+          <article class="ss-service-card"><span class="ss-line-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23h20M9 23v-3a7 7 0 0 1 14 0v3M12 11a4 4 0 0 1 8 0M16 5V3M5 27h22"/><path d="M13 14h6"/></svg></span><h3>Concierge</h3><p>Local recommendations and thoughtful assistance, whenever you need them.</p></article>
+          <article class="ss-service-card"><span class="ss-line-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h16v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V12Z"/><path d="M22 14h3a3 3 0 0 1 0 6h-3M9 8c-1-1 1-2 0-3M15 8c-1-1 1-2 0-3M11 28h10"/></svg></span><h3>Breakfast</h3><p>Start the day with inviting breakfast options at selected stays.</p></article>
+          <article class="ss-service-card"><span class="ss-line-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 5C12 5 5 12 5 25c12 0 19-7 21-20Z"/><path d="M8 22 22 8"/><path d="M16 18c1 2 3 3 5 3"/></svg></span><h3>Wellness</h3><p>Make time to recharge with spa, pool, and fitness experiences.</p></article>
         </div>
-      </div>
-      <div
-        class="cta"
-        style="
-          --hi: url(https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=70);
-        "
-      >
-        <h2>Your next stay is waiting</h2>
-        <p style="opacity: 0.85">
-          Pick your dates and book in under two minutes.
-        </p>
-        <a class="btn" href="pages/explore.html">Start exploring</a>
-      </div>
-    </section>
+      </section>
+
+      <section class="ss-why" aria-labelledby="why-title">
+        <div class="ss-why-image" id="ss-why-image" role="img" aria-label="StayScape luxury resort with a sunset pool view"></div>
+        <div class="ss-why-content">
+          <p class="ss-eyebrow">Why Choose Us</p>
+          <h2 id="why-title">Unmatched Quality, Trust, and Service</h2>
+          <div class="ss-faq" id="ss-faq">
+            <details open><summary>What makes StayScape different?</summary><p>Every property is selected for its comfort, character, and quality, so you can book a stay that feels right for your trip.</p></details>
+            <details><summary>Is booking secure?</summary><p>Your reservation details are handled through our booking service, with a clear summary before you confirm.</p></details>
+            <details><summary>Are pets allowed?</summary><p>Pet policies vary by property. Check the amenities and contact the property before you travel.</p></details>
+            <details><summary>How can I book?</summary><p>Explore available stays, open a property to review its details, choose your dates, and complete the reservation form.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="ss-testimonials" aria-labelledby="testimonial-title">
+        <div class="ss-testimonial-head">
+          <div><p class="ss-eyebrow">Testimonials</p><h2 id="testimonial-title">What Our Guests Say</h2></div>
+          <div class="ss-testimonial-controls"><button type="button" id="ss-review-prev" aria-label="Previous reviews">‹</button><button type="button" id="ss-review-next" aria-label="Next reviews">›</button></div>
+        </div>
+        <div id="ss-reviews" class="ss-review-grid"><div class="ss-loading">Loading guest stories…</div></div>
+        <div class="ss-review-dots" id="ss-review-dots" aria-label="Review pages"><span class="active"></span><span></span><span></span></div>
+      </section>
+
+      <section class="ss-locations" id="locations" aria-labelledby="locations-title">
+        <div class="ss-location-heading">
+          <p class="ss-eyebrow">Explore Our Destinations</p>
+          <h2 id="locations-title">Find Your Next Place to Call Home</h2>
+          <p>From coastlines and historic city streets to quiet mountain escapes, explore a collection of destinations and stays chosen for the moments that matter.</p>
+        </div>
+        <div class="ss-location-showcase">
+          <a class="ss-location-side ss-location-left" id="ss-location-left" href="pages/explore.html" aria-label="Explore another destination"><span>Explore<br />somewhere new</span></a>
+          <a class="ss-location-main" id="ss-location-main" href="pages/explore.html" aria-label="Explore featured destination">
+            <span class="ss-location-caption"><b id="ss-location-name">A world of memorable stays</b><small id="ss-location-country">Explore with StayScape</small></span>
+          </a>
+          <a class="ss-location-side ss-location-right" id="ss-location-right" href="pages/explore.html" aria-label="Explore another destination"><span>Explore<br />more stays</span></a>
+        </div>
+      </section>
+
+      <section class="ss-cta" id="contact" aria-labelledby="cta-title">
+        <div><p class="ss-eyebrow">Your next chapter starts here</p><h2 id="cta-title">Discover Your Ideal Getaway</h2><p>Browse our curated stays and find the place that makes your next journey unforgettable.</p></div>
+        <a class="ss-cta-button" href="pages/explore.html">Contact Us Today to Book Your Stay <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
     <div id="ftr"></div>
     <script src="js/utils/format.js"></script>
     <script src="js/utils/validators.js"></script>

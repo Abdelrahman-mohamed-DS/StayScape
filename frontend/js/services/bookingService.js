@@ -48,8 +48,8 @@ const BookingService = {
   },
 
   /** GET /api/bookings?scope=upcoming|previous */
-  async listMine({ scope = "upcoming" } = {}) {
-    const { items } = await Net.request("GET", "/bookings" + Net.qs({ scope }));
+  async listMine({ scope = "upcoming", email } = {}) {
+    const { items } = await Net.request("GET", "/bookings" + Net.qs({ scope, email }));
     return items;
   },
 

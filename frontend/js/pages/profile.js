@@ -19,7 +19,7 @@
     }
   };
   const row = (b) =>
-    `<div class="bk"><a class="th" href="details.html?id=${encodeURIComponent(b.hotelId)}" style="background-image:url('${Fmt.esc(Fmt.sized(b.hotel.imageUrl, 400))}')" aria-label="${Fmt.esc(b.hotel.name)}"></a><div><span class="st ${Fmt.cap(b.status)}">${Fmt.cap(b.status)}</span><h3 style="font-size:20px;margin:6px 0 0"><a href="details.html?id=${encodeURIComponent(b.hotelId)}">${Fmt.esc(b.hotel.name)}</a></h3><p class="mu">${b.checkIn} → ${b.checkOut} · ${b.guests} guests · ${Fmt.money(b.total)} · Ref ${Fmt.esc(b.reference)}${b.customerName ? ` · ${Fmt.esc(b.customerName)}` : ""}</p></div>${tab === "up" ? `<button class="btn dg sm" data-c="${Fmt.esc(b.id)}">Cancel</button>` : ""}</div>`;
+    `<div class="bk"><a class="th" href="details.html?id=${encodeURIComponent(b.hotelId)}" style="--stay-image:${Fmt.cssImage(Fmt.sized(b.hotel.imageUrl, 400))}" aria-label="${Fmt.esc(b.hotel.name)}"></a><div><span class="st ${Fmt.cap(b.status)}">${Fmt.cap(b.status)}</span><h3 style="font-size:20px;margin:6px 0 0"><a href="details.html?id=${encodeURIComponent(b.hotelId)}">${Fmt.esc(b.hotel.name)}</a></h3><p class="mu">${b.checkIn} → ${b.checkOut} · ${b.guests} guests · ${Fmt.money(b.total)} · Ref ${Fmt.esc(b.reference)}${b.customerName ? ` · ${Fmt.esc(b.customerName)}` : ""}</p></div>${tab === "up" ? `<button class="btn dg sm" data-c="${Fmt.esc(b.id)}">Cancel</button>` : ""}</div>`;
   const draw = async () => {
     $$(".tabs button").forEach((x) =>
       x.classList.toggle("on", x.dataset.t === tab),
@@ -42,6 +42,7 @@
       } else {
         const list = await BookingService.listMine({
           scope: tab === "up" ? "upcoming" : "previous",
+          email: user.email,
         });
         box.innerHTML = list.length
           ? list.map(row).join("")
