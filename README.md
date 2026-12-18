@@ -150,19 +150,16 @@ Hotel listings, details, reviews, bookings, and management data are fetched from
 | Details | ![StayScape details — light](docs/screenshots/details-light.png) | ![StayScape details — dark](docs/screenshots/details-dark.png) |
 | Manage | ![StayScape manage — light](docs/screenshots/manage-light.png) | ![StayScape manage — dark](docs/screenshots/manage-dark.png) |
 
-## Checks and persistence
+## Team & Roles
 
-`npm run check` validates the project layout, npm workspace scripts, seeded document count, API route declarations, required pages, ignore rules, and screenshot assets. It is a static integrity check, not a replacement for running Express against MongoDB.
-
-To verify persistence end to end:
-
-1. Start MongoDB and run `npm run seed` followed by `npm run dev`.
-2. Open **Manage**, add a stay, and verify that it appears in Explore and on the landing page.
-3. Restart the server and reload the page. The stay remains because it was saved in MongoDB.
-
-## Before submission
-
-- Replace the team placeholders with the full names, student IDs, and each member's main contribution.
-- Run the project against a real local MongoDB or MongoDB Atlas instance and verify the persistence workflow.
-- Push the full `backend/`, `frontend/`, and `docs/` folders to the team's public GitHub repository; keep `.env` and `node_modules/` out of the repository.
-- Open the public repository in a private/incognito browser window and submit the repository through the course form.
+| # | Member | Feature / Role | Responsibilities | Key Files & Endpoints |
+|---|---|---|---|---|
+| 01 | **Abdelrahman Mohamed Ibrahim** | Landing & Popular Destinations | Show top 4 hotels by rating, extract top 4 destinations, quick search bar | `index.html`, `home.js` · `GET /api/hotels?sort=rating` |
+| 02 | **Abdullah Ashraf** | Search, Filtering & Sorting | Regex search (`name`/`city`/`country`/`category`), max price slider, category, rating, and sorting | `explore.html`, `explore.js`, `hotelService.js` · `GET /api/hotels` |
+| 03 | **Abdullah Abo El-Dahab** | Stay Details, Gallery & Live Quote | Hotel details by ID, image gallery, amenities, live price calculation (12% tax) | `details.html`, `details.js`, `BookingService.js` · `GET /api/hotels/:id` |
+| 04 | **Omar Gharib Ibrahim** | Guest Reviews & Auto-Rating | Display reviews, add new review (hiding email), auto-calculate `avgRating` & `reviewCount` | `details.js`, `models/Review.js` · `GET & POST /api/reviews` |
+| 05 | **Mohamed Asaad** | Booking Checkout & Conflict Prevention | Booking form, format & mask card number, generate ref (`SS-XXXX`), prevent overlapping bookings | `booking.html`, `booking.js`, `models/Booking.js` · `POST /api/bookings` |
+| 06 | **Ammar Yasser** | My Trips & Booking Cancellation | Upcoming/previous trips, cancel confirmed booking, update status to `cancelled` | `profile.html`, `profile.js` · `GET /api/bookings?scope=…`, `PATCH /api/bookings/:id/cancel` |
+| 07 | **Mohamed Ashraf Saad** | Admin: Create & Update Stays | Add new hotel, load & edit existing stays, validate links & data, save to MongoDB | `manage.html`, `manage.js` · `POST & PUT /api/hotels` |
+| 08 | **Omar Khaled Mohamed** | Delete Stays & Database Seeding | Delete hotel + cascade delete related reviews, seed initial data (12 hotels, 14 reviews, 5 bookings) | `manage.js`, `models/Hotel.js`, `seed.js`, `data.js` · `DELETE /api/hotels/:id` |
+| 09 | **Omar Mohamed Ibrahim** | Favorites, Auth & Dark/Light Theme | Add/remove favorites, favorites page, demo login/register, dark/light mode toggle | `layout.js`, `favoriteService.js`, `authService.js`, `login.html`, `register.html`, `store.js` |
